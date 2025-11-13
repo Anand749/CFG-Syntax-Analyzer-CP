@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CFG Parser Visualizer</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-project-diagram"></i>
+                    <h1>CFG Parser Visualizer</h1>
+                </div>
+                <div class="header-controls">
+                    <button id="themeToggle" class="theme-toggle" title="Toggle Theme">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button id="helpBtn" class="help-btn" title="Help">
+                        <i class="fas fa-question-circle"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Input Section -->
+            <section class="input-section card">
+                <h2><i class="fas fa-edit"></i> Expression Input</h2>
+                <div class="input-group">
+                    <div class="input-wrapper">
+                        <input type="text" id="expressionInput" placeholder="Enter expression (e.g., id + id * id)" autocomplete="off">
+                        <div class="validation-indicator" id="validationIndicator">
+                            <i class="fas fa-check"></i>
+                        </div>
+                    </div>
+                    <button id="parseBtn" class="parse-btn">
+                        <i class="fas fa-play"></i>
+                        Parse
+                    </button>
+                </div>
+                <div class="examples-section">
+                    <label for="exampleSelect">Quick Examples:</label>
+                    <select id="exampleSelect">
+                        <option value="">Select an example...</option>
+                    </select>
+                </div>
+            </section>
+
+            <!-- Visualization Area -->
+            <section class="visualization-section card">
+                <div class="viz-header">
+                    <h2><i class="fas fa-sitemap"></i> Parse Tree Visualization</h2>
+                    <div class="animation-controls">
+                        <button id="playBtn" class="control-btn" title="Play">
+                            <i class="fas fa-play"></i>
+                        </button>
+                        <button id="pauseBtn" class="control-btn" title="Pause">
+                            <i class="fas fa-pause"></i>
+                        </button>
+                        <button id="resetBtn" class="control-btn" title="Reset">
+                            <i class="fas fa-redo"></i>
+                        </button>
+                    </div>
+                </div>
+                <div id="treeVisualization" class="tree-container">
+                    <div class="placeholder">
+                        <i class="fas fa-tree"></i>
+                        <p>Enter an expression and click Parse to see the visualization</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Controls Panel -->
+            <section class="controls-section card">
+                <h2><i class="fas fa-sliders-h"></i> Controls</h2>
+                <div class="control-group">
+                    <label for="speedSlider">Animation Speed:</label>
+                    <input type="range" id="speedSlider" min="0.5" max="3" step="0.1" value="1">
+                    <span id="speedValue">1.0x</span>
+                </div>
+                <div class="control-group">
+                    <label for="nodeSizeSlider">Node Size:</label>
+                    <input type="range" id="nodeSizeSlider" min="20" max="60" step="5" value="40">
+                    <span id="nodeSizeValue">40px</span>
+                </div>
+                <div class="control-group">
+                    <label for="themeSelect">Theme:</label>
+                    <select id="themeSelect">
+                        <option value="default">Default</option>
+                        <option value="dark">Dark</option>
+                        <option value="neon">Neon</option>
+                        <option value="pastel">Pastel</option>
+                    </select>
+                </div>
+            </section>
+
+            <!-- Output Panel -->
+            <section class="output-section card">
+                <div class="output-header">
+                    <h2><i class="fas fa-terminal"></i> Parser Output</h2>
+                    <div class="view-toggle">
+                        <button id="detailedViewBtn" class="view-btn active">Detailed</button>
+                        <button id="compactViewBtn" class="view-btn">Compact</button>
+                    </div>
+                </div>
+                <div id="outputContent" class="output-content">
+                    <div class="placeholder">
+                        <i class="fas fa-code"></i>
+                        <p>Parser output will appear here</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Help Modal -->
+    <div id="helpModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>CFG Parser Help</h3>
+                <button class="close-btn" id="closeHelp">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <h4>Grammar Rules:</h4>
+                <pre>E → T E'
+E' → + T E' | ε
+T → F T'
+T' → * F T' | ε
+F → ( E ) | id</pre>
+                <h4>Supported Tokens:</h4>
+                <ul>
+                    <li><code>id</code> - Identifiers</li>
+                    <li><code>+</code> - Addition</li>
+                    <li><code>*</code> - Multiplication</li>
+                    <li><code>(</code> <code>)</code> - Parentheses</li>
+                </ul>
+                <h4>Keyboard Shortcuts:</h4>
+                <ul>
+                    <li><kbd>Ctrl</kbd> + <kbd>Enter</kbd> - Parse expression</li>
+                    <li><kbd>Esc</kbd> - Close modals</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/visualization.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
